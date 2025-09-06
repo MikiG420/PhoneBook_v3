@@ -35,7 +35,7 @@ public partial class Home : ContentPage
     {
         Person? personToRemove = null;
 
-        if (sender is MenuFlyoutItem menuItem && menuItem.CommandParameter is Person personFromMenu)
+        if (sender is Button button && button.CommandParameter is Person personFromMenu)
         {
             personToRemove = personFromMenu;
         }
@@ -51,27 +51,11 @@ public partial class Home : ContentPage
         }
     }
 
-    private void ClearMany_Clicked(object sender, EventArgs e)
-    {
-        var selectedContacts = Contacts.Where(p => p.IsSelected).ToList();
-        var selectedSortedContacts = SortedContacts.Where(p => p.IsSelected).ToList();
-
-        foreach (var person in selectedContacts)
-        {
-            Contacts.Remove(person);
-        }
-
-        foreach (var person in selectedSortedContacts)
-        {
-            SortedContacts.Remove(person);
-        }
-    }
-
     protected async void OnEditButtonClicked(object sender, EventArgs e)
     {
         Person? selectedPerson = null;
 
-        if (sender is MenuFlyoutItem menuItem && menuItem.CommandParameter is Person personFromMenu)
+        if (sender is Button button && button.CommandParameter is Person personFromMenu)
         {
             selectedPerson = personFromMenu;
         }

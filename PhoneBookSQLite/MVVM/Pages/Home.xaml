@@ -3,86 +3,70 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="PhoneBookSQLite.MVVM.Pages.Home"
              Title="Home">
+
     <ContentPage.ToolbarItems>
         <ToolbarItem 
-        Text="Dodaj"
-        Clicked="OnAddContactButtonClicked"
-        Order="Primary"
-        Priority="0" />
-        <ToolbarItem 
-        Text="Usuń zaznaczone"
-        Clicked="ClearMany_Clicked"
-        Order="Primary"
-        Priority="1"/>
+            Text="Dodaj"
+            Clicked="OnAddContactButtonClicked"
+            Order="Primary"
+            Priority="0" />
     </ContentPage.ToolbarItems>
 
     <ScrollView>
         <VerticalStackLayout Padding="10" Spacing="10">
-
+            
             <HorizontalStackLayout HorizontalOptions="End" Spacing="10">
                 <SearchBar
-            x:Name="search_bar"
-            TextChanged="SearchBar_TextChanged"
-            Placeholder="Szukaj kontaktu..."
-            WidthRequest="200"
-            />
-
+                    x:Name="search_bar"
+                    TextChanged="SearchBar_TextChanged"
+                    Placeholder="Szukaj kontaktu..."
+                    WidthRequest="200"/>
                 <Button 
-            Text="Resetuj"
-            Clicked="ResetFilter_Clicked"
-            BackgroundColor="LightGray"
-            />
+                    Text="Resetuj"
+                    Clicked="ResetFilter_Clicked"
+                    BackgroundColor="LightGray"/>
             </HorizontalStackLayout>
 
+            <Grid ColumnDefinitions="*,*,*,*"
+                  Padding="5">
+                <Label Text="Imię" FontAttributes="Bold"/>
+                <Label Text="Nazwisko" FontAttributes="Bold" Grid.Column="1"/>
+                <Label Text="Numer" FontAttributes="Bold" Grid.Column="2"/>
+                <Label Text="Akcje" FontAttributes="Bold" Grid.Column="3"/>
+            </Grid>
+
             <CollectionView 
-        x:Name="contacts_collection" 
-        ItemsSource="{Binding SortedContacts}">
+                x:Name="contacts_collection" 
+                ItemsSource="{Binding SortedContacts}">
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
-                        <Frame 
-                    WidthRequest="300"
-                    Padding="10" 
-                    CornerRadius="10" 
-                    BorderColor="LightGray">
-                            <SwipeView>
-                                <SwipeView.LeftItems>
-                                    <SwipeItem Text="Usuń" 
-                                           Invoked="ClearContact_Clicked"/>
-                                    <SwipeItem Text="Modyfikuj" 
-                                           Invoked="OnEditButtonClicked"/>
-                                </SwipeView.LeftItems>
+                        <Grid ColumnDefinitions="*,*,*,*" Padding="5" RowSpacing="0">
+                            <Label Text="{Binding FirstName}" VerticalOptions="Center"/>
 
-                                <VerticalStackLayout Spacing="5">
-                                    <HorizontalStackLayout Spacing="10">
-                                        <Label Text="{Binding FirstName}" 
-                                           FontAttributes="Bold" 
-                                           FontSize="16"/>
-                                        <Label Text="{Binding LastName}"  
-                                           FontAttributes="Bold" 
-                                           FontSize="16"/>
-                                    </HorizontalStackLayout>
-                                    <Label Text="{Binding PhoneNumber}"
-                                       FontSize="16" 
-                                       TextColor="Gray"/>
+                            <Label Text="{Binding LastName}" VerticalOptions="Center" Grid.Column="1"/>
 
-                                    <HorizontalStackLayout Spacing="10">
-                                        <CheckBox IsChecked="{Binding IsSelected}" 
-                                              VerticalOptions="Center"/>
-                                    </HorizontalStackLayout>
+                            <Label Text="{Binding PhoneNumber}" VerticalOptions="Center" Grid.Column="2"/>
 
-                                    <FlyoutBase.ContextFlyout>
-                                        <MenuFlyout>
-                                            <MenuFlyoutItem Text="Usun" 
-                                                        Clicked="ClearContact_Clicked" 
-                                                        CommandParameter="{Binding}"/>
-                                            <MenuFlyoutItem Text="Modyfikuj" 
-                                                        Clicked="OnEditButtonClicked" 
-                                                        CommandParameter="{Binding}"/>
-                                        </MenuFlyout>
-                                    </FlyoutBase.ContextFlyout>
-                                </VerticalStackLayout>
-                            </SwipeView>
-                        </Frame>
+                            <HorizontalStackLayout Grid.Column="3" Spacing="5" HorizontalOptions="Start">
+                                
+                                <Button Text="Usuń" 
+                                        Clicked="ClearContact_Clicked" 
+                                        CommandParameter="{Binding}" 
+                                        BackgroundColor="Tomato"
+                                        TextColor="White"
+                                        FontSize="12"
+                                        />
+                                
+                                <Button Text="Modyfikuj" 
+                                        Clicked="OnEditButtonClicked" 
+                                        CommandParameter="{Binding}" 
+                                        BackgroundColor="DodgerBlue"
+                                        TextColor="White"
+                                        FontSize="12"
+                                        />
+                                
+                            </HorizontalStackLayout>
+                        </Grid>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
